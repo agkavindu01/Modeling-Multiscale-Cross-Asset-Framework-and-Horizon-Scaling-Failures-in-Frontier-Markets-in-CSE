@@ -1,2 +1,39 @@
 # Modeling-Multiscale-Cross-Asset-Framework-and-Horizon-Scaling-Failures-in-Frontier-Markets-in-CSE
-A quantitative risk modeling framework in Python analyzing multiscale cross-asset dependence and $\sqrt{h}$ Expected Shortfall scaling failures across 14 Colombo Stock Exchange equities (2017–2026). Combined causal Haar wavelets, AR(1)-GARCH(1,1)-t marginals, Student-t copulas, and expanding window out of sample backtesting.
+Built a quantitative risk modeling framework in Python analyzing multiscale cross-asset dependence and $\sqrt{h}$ Expected Shortfall scaling failures across 14 Colombo Stock Exchange equities (2017–2026). Combined causal Haar wavelets, AR(1)-GARCH(1,1)-t marginals, Student-t copulas, and expanding window out of sample backtesting.
+# Multiscale Cross-Asset Copula Dynamics & Horizon Scaling Failures in Frontier Markets (CSE)
+
+An empirical quantitative risk framework in Python investigating how cross-asset tail dependence evolves across investment horizons on the **Colombo Stock Exchange (CSE)** from 2017 to 2026, and quantifying the capital risk of relying on the conventional square-root-of-time ($\sqrt{h}$) scaling heuristic for multi-day Expected Shortfall (ES).
+
+## 📌 Project Overview
+Under Basel III / FRTB frameworks, institutions frequently scale 1-day Value at Risk (VaR) and Expected Shortfall (ES) to multi-day horizons ($h = 5, 10, 20$ days) using $\text{ES}_h \approx \sqrt{h} \cdot \text{ES}_1$. In frontier markets like the CSE, strong conditional heteroscedasticity, fat tails, and nonlinear downside co-movement violate the i.i.d. Gaussian assumptions behind this shortcut.
+
+Using a sector-diversified universe of **14 CSE equities** across **2,262 common trading sessions (Jan 2017 – Aug 2026)**, this project builds a deterministic, zero-lookahead pipeline to test multiscale dependence, tail concordance, copula calibration, and regime-dependent tail risk.
+
+## 📊 Key Empirical Findings
+- **Timescale Dependence Surge:** Causal Haar multiscale decomposition reveals that mean pairwise Pearson correlation rises monotonically from **0.2158** (2-day detail) to **0.5348** (>32-day smooth trend)—a **+147.8%** expansion—showing that portfolio diversification erodes at longer horizons.
+- **Excess Lower-Tail Concordance:** Circular block-bootstrap tests ($q = 0.05$, 1,000 draws, Holm-Bonferroni FWER control) confirm statistically significant excess lower-tail concordance over the Gaussian benchmark at $h \in \{1, 4, 16\}$ days ($p < 0.001$).
+- **Failure of $\sqrt{h}$ Risk Scaling:** Across 200,000 Monte Carlo draws, the $\sqrt{h}$ rule severely underestimates multi-day portfolio $\text{ES}_{97.5\%}$ under the Student-$t$ copula ($R_3$):
+  - **5-day horizon:** understated by **20.80%** (8.96% actual vs. 7.42% scaled)
+  - **10-day horizon:** understated by **32.40%** (13.89% actual vs. 10.49% scaled)
+  - **20-day horizon:** understated by **34.64%** (19.97% actual vs. 14.83% scaled)
+- **Out-of-Sample Validation (1,262 Days, 2021–2026):**
+  - **1-Day Benchmark:** Historical Simulation ($B_0$) achieves the strongest 1-day calibration (Fissler-Ziegel score = `-3.1810`; Kupiec $p = 0.103$ at 97.5%, $p = 0.639$ at 99.0%).
+  - **Parametric Copula:** The Student-$t$ copula ($R_3$, $\nu_{\text{cop}} \in [7.5, 9.5]$) outperforms the Gaussian copula ($R_2$) on Fissler-Ziegel joint scores at both 97.5% and 99.0%. The Gaussian copula fails 99.0% coverage ($p = 0.0002$; 28 exceedances vs. 12.6 expected).
+- **Crisis Tail-Risk Premium:** Under a strictly non-anticipative 21-day lagged realized volatility regime split, the Student-$t$ ES cushion over Gaussian expands from **+7.83%** (calm) to **+12.68%** (crisis) at 97.5% (a **3.15x** absolute increase), and from **+14.25%** to **+20.47%** at 99.0%.
+
+## 🔬 Methodology & Pipeline
+1. **Data & Corporate Action Audit:** Unified calendar across 14 CSE stocks (Banking, Conglomerates, Diversified Financials, Food & Beverage, Telecom, Capital Goods), reconciling exchange-wide halts (COVID-19, 2022 sovereign debt moratorium) and split-adjusting 4 verified subdivisions (`HAYL`, `SAMP`, `JKH`, `HHL`).
+2. **Causal Haar Multiscale Analysis (MODWT-Style):** Prefix-invariant dyadic decomposition ($W_1$–$W_5$, $V_5$) with reconstruction error $< 1.4 \times 10^{-17}$.
+3. **Marginal & Copula Modeling:** Filtered univariate returns via $\text{AR}(1)\text{-GARCH}(1,1)\text{-Student-}t$ ($\nu_i \in [2.70, 3.58]$), transformed via Probability Integral Transform (PIT), and calibrated Gaussian ($R_2$) vs. Student-$t$ ($R_3$) copulas across non-overlapping horizons.
+4. **Expanding-Window Backtesting:** 1,000-day burn-in with 63-day rolling refits across 1,262 out-of-sample days, scored with the **Kupiec POF test** and consistent **Fissler-Ziegel (FZ)** joint VaR/ES loss function.
+5. **Lagged Volatility Regimes:** Verified zero lookahead via causal perturbation tests across expanding-median (primary) and fixed in-sample 70th-percentile (robustness) thresholds.
+
+## 🚀 Reproducibility & Testing
+All numerical results, tables, and figures are generated by a single deterministic Python pipeline with fixed random seeds:
+
+```bash
+# Run the full deterministic pipeline
+python main.py
+
+# Run the automated verification suite (46 passed, 0 failed)
+pytest tests/ -v
