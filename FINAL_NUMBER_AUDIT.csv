@@ -1,0 +1,72 @@
+Section,Claim / Parameter,Reported Value,Generated / Source Value,Match?,Source File,Audit Notes
+1. Universe,Number of Assets in Universe,14,14,YES,results/tables/descriptive_statistics.csv,All 14 CSE equities analyzed
+1. Universe,Total Daily Observations (N),2262,2262,YES,results/tables/descriptive_statistics.csv,Jan 2017 to Aug 2026
+2. Data & Corporate Actions,Verified Stock Splits,5,5,YES,results/audit/corporate_actions.csv,"CFIN 2:1, HAYL 10:1, SAMP 3:1, JKH 10:1, HHL 5:1"
+2. Descriptive Stats,COMB Asset Excess Kurtosis,15.03,15.03,YES,results/tables/descriptive_statistics.csv,Heavy tailed split-adjusted
+2. Descriptive Stats,JKH Asset Excess Kurtosis,23.32,23.32,YES,results/tables/descriptive_statistics.csv,Extreme tail leptokurtosis split-adjusted
+3. Wavelet Multiscale,Scale 1 (2d) Mean Pearson Corr,0.216,0.216,YES,results/tables/wavelet_dependence.csv,High frequency correlation
+3. Wavelet Multiscale,Scale 6 (>32d) Mean Pearson Corr,0.535,0.535,YES,results/tables/wavelet_dependence.csv,Low frequency correlation expansion
+4. Tail Dependence,Excess Lower Tail Concordance E_L h=1d,0.1006,0.1006,YES,results/tables/tail_dependence_ci.csv,"95% CI: [0.0658, 0.1444]"
+4. Tail Dependence,Excess Lower Tail Concordance E_L h=1d,0.0719,0.0719,YES,results/tables/tail_dependence_ci.csv,"95% CI: [0.0466, 0.0928]"
+4. Tail Dependence,Excess Lower Tail Concordance E_L h=2d,0.1301,0.1301,YES,results/tables/tail_dependence_ci.csv,"95% CI: [0.0774, 0.1741]"
+4. Tail Dependence,Excess Lower Tail Concordance E_L h=2d,0.0798,0.0798,YES,results/tables/tail_dependence_ci.csv,"95% CI: [0.0489, 0.1138]"
+4. Tail Dependence,Excess Lower Tail Concordance E_L h=4d,0.1241,0.1241,YES,results/tables/tail_dependence_ci.csv,"95% CI: [0.0566, 0.1976]"
+4. Tail Dependence,Excess Lower Tail Concordance E_L h=4d,0.0653,0.0653,YES,results/tables/tail_dependence_ci.csv,"95% CI: [0.0273, 0.1073]"
+4. Tail Dependence,Excess Lower Tail Concordance E_L h=8d,0.1072,0.1072,YES,results/tables/tail_dependence_ci.csv,"95% CI: [-0.0020, 0.2379]"
+4. Tail Dependence,Excess Lower Tail Concordance E_L h=8d,0.0634,0.0634,YES,results/tables/tail_dependence_ci.csv,"95% CI: [-0.0023, 0.1366]"
+4. Tail Dependence,Excess Lower Tail Concordance E_L h=16d,0.1584,0.1584,YES,results/tables/tail_dependence_ci.csv,"95% CI: [0.0046, 0.3086]"
+4. Tail Dependence,Excess Lower Tail Concordance E_L h=16d,0.0683,0.0683,YES,results/tables/tail_dependence_ci.csv,"95% CI: [-0.0180, 0.1563]"
+4. Tail Dependence,Excess Lower Tail Concordance E_L h=32d,0.1770,0.1770,YES,results/tables/tail_dependence_ci.csv,"95% CI: [-0.0457, 0.3192]"
+4. Tail Dependence,Excess Lower Tail Concordance E_L h=32d,0.0780,0.0780,YES,results/tables/tail_dependence_ci.csv,"95% CI: [-0.0574, 0.2323]"
+5. GARCH Marginals,Minimum Marginal DOF (CARG),2.70,2.70,YES,results/tables/garch_parameters.csv,CARG heavy tail
+5. GARCH Marginals,Maximum Marginal DOF (JKH),3.58,3.58,YES,results/tables/garch_parameters.csv,JKH DOF
+5. GARCH Marginals,Mean Marginal DOF,3.16,3.16,YES,results/tables/garch_parameters.csv,All assets nu < 4
+6. Copula Stability,14D Kendall Tau Min Eigenvalue (h=1),0.476,0.476,YES,results/tables/copula_stability_14d.csv,Strictly positive definite
+6. Copula Stability,14D Kendall Tau Condition Number (h=1),9.6,9.6,YES,results/tables/copula_stability_14d.csv,Well-conditioned inversion
+6. Copula Estimation,Student-t Copula DOF (nu_cop) h=1d,9.45,9.45,YES,results/tables/copula_model_comparison.csv,LR p-value = 0.0000e+00
+6. Copula Estimation,Student-t Copula DOF (nu_cop) h=5d,8.95,8.95,YES,results/tables/copula_model_comparison.csv,LR p-value = 0.0000e+00
+6. Copula Estimation,Student-t Copula DOF (nu_cop) h=10d,7.53,7.53,YES,results/tables/copula_model_comparison.csv,LR p-value = 0.0000e+00
+6. Copula Estimation,Student-t Copula DOF (nu_cop) h=20d,9.13,9.13,YES,results/tables/copula_model_comparison.csv,LR p-value = 2.8744e-12
+7. Risk Ladder,R3 Student-t Copula ES 97.5% h=1d,3.32%,3.32%,YES,results/tables/nested_risk_ladder.csv,Primary copula
+7. Risk Ladder,R2 Gaussian Copula ES 97.5% h=1d,3.09%,3.09%,YES,results/tables/nested_risk_ladder.csv,Benchmark copula
+7. Risk Ladder,B0 Empirical Historical ES 97.5% h=1d,4.05%,4.05%,YES,results/tables/nested_risk_ladder.csv,Empirical benchmark
+7. Risk Ladder,R3 Student-t Copula ES 97.5% h=5d,8.96%,8.96%,YES,results/tables/nested_risk_ladder.csv,Primary copula
+7. Risk Ladder,R2 Gaussian Copula ES 97.5% h=5d,8.24%,8.24%,YES,results/tables/nested_risk_ladder.csv,Benchmark copula
+7. Risk Ladder,B0 Empirical Historical ES 97.5% h=5d,9.41%,9.41%,YES,results/tables/nested_risk_ladder.csv,Empirical benchmark
+7. Risk Ladder,R3 Student-t Copula ES 97.5% h=10d,13.89%,13.89%,YES,results/tables/nested_risk_ladder.csv,Primary copula
+7. Risk Ladder,R2 Gaussian Copula ES 97.5% h=10d,13.02%,13.02%,YES,results/tables/nested_risk_ladder.csv,Benchmark copula
+7. Risk Ladder,B0 Empirical Historical ES 97.5% h=10d,15.81%,15.81%,YES,results/tables/nested_risk_ladder.csv,Empirical benchmark
+7. Risk Ladder,R3 Student-t Copula ES 97.5% h=20d,19.97%,19.97%,YES,results/tables/nested_risk_ladder.csv,Primary copula
+7. Risk Ladder,R2 Gaussian Copula ES 97.5% h=20d,19.05%,19.05%,YES,results/tables/nested_risk_ladder.csv,Benchmark copula
+7. Risk Ladder,B0 Empirical Historical ES 97.5% h=20d,22.50%,22.50%,YES,results/tables/nested_risk_ladder.csv,Empirical benchmark
+7. Sqrt(h) Breakdown,Model Sqrt(h) Underestimation h=5d,20.80%,20.80%,YES,results/tables/sqrt_h_benchmark_comparison.csv,Underestimation of multi-day risk
+7. Sqrt(h) Breakdown,Model Sqrt(h) Underestimation h=10d,32.40%,32.40%,YES,results/tables/sqrt_h_benchmark_comparison.csv,Underestimation of multi-day risk
+7. Sqrt(h) Breakdown,Model Sqrt(h) Underestimation h=20d,34.64%,34.64%,YES,results/tables/sqrt_h_benchmark_comparison.csv,Underestimation of multi-day risk
+8. OOS Backtest,B0_Historical Hits 97.5%,41 (3.25%),41 (3.25%),YES,results/tables/oos_backtest_summary.csv,Kupiec p = 0.1031
+8. OOS Backtest,B0_Historical Hits 99.0%,11 (0.87%),11 (0.87%),YES,results/tables/oos_backtest_summary.csv,Kupiec p = 0.6394
+8. OOS Backtest,B0_Historical FZ Score 97.5%,-3.1810,-3.1810,YES,results/tables/oos_backtest_summary.csv,Fissler-Ziegel consistent scoring
+8. OOS Backtest,B0_Historical FZ Score 99.0%,-2.8943,-2.8943,YES,results/tables/oos_backtest_summary.csv,Fissler-Ziegel consistent scoring
+8. OOS Backtest,R0_ParametricNormal Hits 97.5%,39 (3.09%),39 (3.09%),YES,results/tables/oos_backtest_summary.csv,Kupiec p = 0.1949
+8. OOS Backtest,R0_ParametricNormal Hits 99.0%,24 (1.90%),24 (1.90%),YES,results/tables/oos_backtest_summary.csv,Kupiec p = 0.0042
+8. OOS Backtest,R0_ParametricNormal FZ Score 97.5%,-3.1157,-3.1157,YES,results/tables/oos_backtest_summary.csv,Fissler-Ziegel consistent scoring
+8. OOS Backtest,R0_ParametricNormal FZ Score 99.0%,-2.6228,-2.6228,YES,results/tables/oos_backtest_summary.csv,Fissler-Ziegel consistent scoring
+8. OOS Backtest,R2_GaussianCopula Hits 97.5%,48 (3.80%),48 (3.80%),YES,results/tables/oos_backtest_summary.csv,Kupiec p = 0.0058
+8. OOS Backtest,R2_GaussianCopula Hits 99.0%,28 (2.22%),28 (2.22%),YES,results/tables/oos_backtest_summary.csv,Kupiec p = 0.0002
+8. OOS Backtest,R2_GaussianCopula FZ Score 97.5%,-3.0308,-3.0308,YES,results/tables/oos_backtest_summary.csv,Fissler-Ziegel consistent scoring
+8. OOS Backtest,R2_GaussianCopula FZ Score 99.0%,-2.5610,-2.5610,YES,results/tables/oos_backtest_summary.csv,Fissler-Ziegel consistent scoring
+8. OOS Backtest,R3_StudentTCopula Hits 97.5%,45 (3.57%),45 (3.57%),YES,results/tables/oos_backtest_summary.csv,Kupiec p = 0.0225
+8. OOS Backtest,R3_StudentTCopula Hits 99.0%,23 (1.82%),23 (1.82%),YES,results/tables/oos_backtest_summary.csv,Kupiec p = 0.0084
+8. OOS Backtest,R3_StudentTCopula FZ Score 97.5%,-3.0528,-3.0528,YES,results/tables/oos_backtest_summary.csv,Fissler-Ziegel consistent scoring
+8. OOS Backtest,R3_StudentTCopula FZ Score 99.0%,-2.5987,-2.5987,YES,results/tables/oos_backtest_summary.csv,Fissler-Ziegel consistent scoring
+9. Regime Analysis,Primary Calm Sample Size,420,420,YES,results/tables/regime_copula_comparison.csv,33.28% of OOS
+9. Regime Analysis,Primary Crisis Sample Size,842,842,YES,results/tables/regime_copula_comparison.csv,66.72% of OOS
+9. Regime Analysis,Primary Calm Mean Tau,0.1416,0.1416,YES,results/tables/regime_copula_comparison.csv,Rank correlation in calm
+9. Regime Analysis,Primary Crisis Mean Tau,0.2140,0.2140,YES,results/tables/regime_copula_comparison.csv,+51.2% rank correlation expansion
+9. Regime Analysis,Primary Calm Copula DOF,13.59,13.59,YES,results/tables/regime_copula_comparison.csv,Calm copula degrees of freedom
+9. Regime Analysis,Primary Crisis Copula DOF,7.69,7.69,YES,results/tables/regime_copula_comparison.csv,-43.4% copula DOF collapse
+9. Regime Analysis,Primary Calm Tail Premium (97.5%),+7.83%,+7.83%,YES,results/tables/regime_copula_comparison.csv,Calm Student-t incremental cushion
+9. Regime Analysis,Primary Crisis Tail Premium (97.5%),+12.68%,+12.68%,YES,results/tables/regime_copula_comparison.csv,Crisis Student-t incremental cushion
+9. Regime Analysis,Primary Calm Tail Premium (99.0%),+14.25%,+14.25%,YES,results/tables/regime_copula_comparison.csv,Calm Student-t incremental cushion
+9. Regime Analysis,Primary Crisis Tail Premium (99.0%),+20.47%,+20.47%,YES,results/tables/regime_copula_comparison.csv,Crisis Student-t incremental cushion
+9. Regime Analysis,Primary 97.5% Absolute Cushion Ratio,3.15x,3.15x,YES,results/tables/regime_tail_premium_test.csv,Crisis vs Calm absolute buffer
+9. Regime Analysis,Primary 99.0% Absolute Cushion Ratio,2.82x,2.82x,YES,results/tables/regime_tail_premium_test.csv,Crisis vs Calm absolute buffer
