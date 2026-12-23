@@ -1,5 +1,3 @@
-# Modeling-Multiscale-Cross-Asset-Framework-and-Horizon-Scaling-Failures-in-Frontier-Markets-in-CSE
-Built a quantitative risk modeling framework in Python analyzing multiscale cross-asset dependence and $\sqrt{h}$ Expected Shortfall scaling failures across 14 Colombo Stock Exchange equities (2017–2026). Combined causal Haar wavelets, AR(1)-GARCH(1,1)-t marginals, Student-t copulas, and expanding window out of sample backtesting.
 # Modeling Multiscale Cross-Asset Framework Based on Copula Dynamics and Horizon Scaling Failures in Frontier Markets in CSE
 
 **An Empirical Investigation of the Colombo Stock Exchange (2017–2026)**
@@ -62,9 +60,3 @@ pytest tests/ -v
 ## AI Assistance Disclosure
 
 Generative AI tools (including Google DeepMind Antigravity) assisted with coding, debugging, and formatting. All methodological choices, interpretations, and verified deterministic outputs remain the responsibility of the research team. See [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md).
-```bash
-# Run the full pipeline
-python main.py
-
-# Run the automated test suite (46 passed, 0 failed)
-pytest tests/ -v
