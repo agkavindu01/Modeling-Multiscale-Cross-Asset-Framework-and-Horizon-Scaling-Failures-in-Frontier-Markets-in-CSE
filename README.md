@@ -1,64 +1,67 @@
 # Modeling-Multiscale-Cross-Asset-Framework-and-Horizon-Scaling-Failures-in-Frontier-Markets-in-CSE
 Built a quantitative risk modeling framework in Python analyzing multiscale cross-asset dependence and $\sqrt{h}$ Expected Shortfall scaling failures across 14 Colombo Stock Exchange equities (2017–2026). Combined causal Haar wavelets, AR(1)-GARCH(1,1)-t marginals, Student-t copulas, and expanding window out of sample backtesting.
-## 📌 Executive Summary
-Under Basel III / FRTB frameworks, 1-day Value at Risk (VaR) and Expected Shortfall (ES) are often scaled to multi-day horizons ($h = 5, 10, 20$ days) using $\text{ES}_h \approx \sqrt{h} \cdot \text{ES}_1$. This heuristic assumes i.i.d. Gaussian returns and constant correlation—assumptions that break down in frontier markets.
+# Modeling Multiscale Cross-Asset Framework Based on Copula Dynamics and Horizon Scaling Failures in Frontier Markets in CSE
 
-Using a sector-diversified universe of **14 CSE equities** across **2,262 common trading sessions (Jan 2017 – Aug 2026)**, this study demonstrates that:
-1. Cross-asset correlation surges by **+147.8%** from short (2-day) to long (>32-day) timescales, eroding diversification.
-2. Conventional $\sqrt{h}$ scaling underestimates 20-day portfolio $\text{ES}_{97.5\%}$ by **34.64%** under a Student-$t$ copula (and **24.16%** under historical simulation).
-3. In high-volatility crisis regimes, the Student-$t$ copula's tail-risk cushion over a Gaussian copula expands **3.15x** in absolute terms.
+**An Empirical Investigation of the Colombo Stock Exchange (2017–2026)**
 
----
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
+[![Tests](https://img.shields.io/badge/pytest-46%20passed-2EA043)](tests/)
+[![Report](https://img.shields.io/badge/Final%20Report-PDF-B31B1B)](final_report.pdf)
 
-## 📊 Key Results
+## Overview
 
-### 1. Failure of $\sqrt{h}$ Risk Scaling ($\text{ES}_{97.5\%}$, 200,000 Monte Carlo Draws)
-| Horizon ($h$) | Student-$t$ Actual ES | $\sqrt{h}$ Scaled ES | Underestimation | Historical Sim. Underestimation |
-| :--- | :---: | :---: | :---: | :---: |
-| **1 Day** | 3.32% | 3.32% | 0.00% | 0.00% |
-| **5 Days** | 8.96% | 7.42% | **+20.80%** | +3.85% |
-| **10 Days** | 13.89% | 10.49% | **+32.40%** | +23.41% |
-| **20 Days** | 19.97% | 14.83% | **+34.64%** | +24.16% |
+This repository contains the data, econometric pipeline, verification tests, empirical outputs, and final research report investigating whether tail dependence changes across investment horizons in the Colombo Stock Exchange (CSE) and how ignoring this distorts multi-day portfolio risk.
 
-### 2. Out-of-Sample Backtest (1,262 Days, Apr 2021 – Aug 2026)
-*Expected exceedances: 31.6 at 97.5% | 12.6 at 99.0%. Lower (more negative) Fissler-Ziegel (FZ) score indicates better joint VaR/ES calibration.*
+- **Authors:** Induwara U.G.N., Dilshan A.M.B., Gayashan A.G.K., Jayamaha J.M.D.R.L., Madhusanka P.A.P.
+- **Team:** Trivia Titans, University of Ruhuna — *Quant Edge 1.0 (SAIFA-2026-9959521B)*
+- **Dataset:** 14 pre-specified CSE equities across 6 sectors (`CARG`, `CFIN`, `COMB`, `DIAL`, `HAYL`, `HHL`, `HNB`, `JKH`, `LOLC`, `MELS`, `NDB`, `SAMP`, `SLTL`, `VONE`), spanning **2,262 common trading sessions** (2 Jan 2017 – 28 Aug 2026), split-adjusted for verified corporate actions.
 
-| Rank | Model | 97.5% Hits | 97.5% Kupiec $p$ | 97.5% FZ Score | 99.0% Hits | 99.0% Kupiec $p$ | 99.0% FZ Score |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | **$B_0$: Historical Simulation** | 41 | 0.1031 | **-3.1810** | 11 | 0.6394 | **-2.8943** |
-| **2** | **$R_0$: Parametric Normal** | 39 | 0.1949 | -3.1157 | 24 | 0.0042 | -2.6228 |
-| **3** | **$R_3$: Student-$t$ Copula** | 45 | 0.0225 | **-3.0528** | 23 | 0.0084 | **-2.5987** |
-| **4** | **$R_2$: Gaussian Copula** | 48 | 0.0058 | -3.0308 | 28 | 0.0002 | -2.5610 |
+## Key Findings
 
-- **1-Day Frontline:** Historical Simulation ($B_0$) achieves the strongest 1-day calibration.
-- **Parametric Copula:** Student-$t$ ($R_3$) outperforms Gaussian ($R_2$) across both confidence levels; the Gaussian copula fails 99.0% coverage ($p = 0.0002$).
+- **Multiscale Dependence Surge:** Mean cross-asset Pearson correlation rises from **0.2158** (2-day) to **0.5348** (>32-day), a **+147.8%** increase.
+- **Excess Lower-Tail Concordance:** Statistically significant excess lower-tail dependence over the Gaussian benchmark at 1, 4, and 16 days (Holm-adj. $p < 0.001$); inconclusive at 32 days ($N = 70$, $p = 0.120$).
+- **Failure of $\sqrt{h}$ Scaling:** Scaling 1-day $\text{ES}_{97.5\%}$ by $\sqrt{h}$ underestimates multi-day risk by **20.80%** (5d), **32.40%** (10d), and **34.64%** (20d) under the Student-$t$ copula ($R_3$), and up to **24.16%** (20d) under Historical Simulation ($B_0$).
+- **Out-of-Sample Calibration (2021–2026, 1,262 days):** Historical Simulation ($B_0$) ranks #1 at 1-day calibration (FZ `-3.1810`), while the Student-$t$ copula ($R_3$, FZ `-3.0528`) outperforms the Gaussian copula ($R_2$, FZ `-3.0308`), which fails 99% coverage ($p = 0.0002$).
+- **Crisis Regime Buffer:** Under strictly lagged 21-day volatility regimes, the Student-$t$ tail premium expands from **+7.83% to +12.68%** at 97.5% (**3.15×** absolute cushion) and **+14.25% to +20.47%** at 99.0% (**2.82×**).
 
-### 3. Crisis Tail-Risk Premium (Lagged 21-Day Realized Volatility Regimes)
-| Regime (Primary Split) | Observations | Copula $\nu_{\text{cop}}$ | Gaussian $\text{ES}_{97.5\%}$ | Student-$t$ $\text{ES}_{97.5\%}$ | 97.5% Tail Premium | 99.0% Tail Premium |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Calm** | 420 days | 13.59 | 2.02% | 2.17% | +7.83% | +14.25% |
-| **Crisis** | 842 days | 7.69 | 3.92% | 4.42% | **+12.68%** | **+20.47%** |
+> **Practical Recommendation:** Retain Historical Simulation for 1-day reporting, compute 5–20 day reserves from directly aggregated multi-day returns (rather than $\sqrt{h}$ scaling), and apply a regime-aware Student-$t$ copula stress buffer (+12% to +20%) during high-volatility periods.
 
----
+## Quick Start
 
-## 🔬 Methodology
-- **14-Asset CSE Universe:** Banking (`COMB`, `HNB`, `SAMP`, `NDB`), Conglomerates (`JKH`, `HAYL`, `HHL`), Diversified Financials (`LOLC`, `CFIN`), Food & Beverage (`CARG`, `MELS`), Telecom (`DIAL`, `SLTL`), and Capital Goods (`VONE`). Split-adjusted for 4 verified subdivisions and reconciled for exchange-wide halts (COVID-19 and the 2022 sovereign debt moratorium).
-- **Causal Haar Multiscale Decomposition (MODWT-Style):** Prefix-invariant dyadic decomposition ($W_1$–$W_5$, $V_5$) with reconstruction error $< 1.4 \times 10^{-17}$.
-- **Marginal & Copula Calibration:** Filtered univariate returns via $\text{AR}(1)\text{-GARCH}(1,1)\text{-Student-}t$, transformed via Probability Integral Transform (PIT), and calibrated Gaussian vs. Student-$t$ copulas across non-overlapping horizons ($h \in \{1, 5, 10, 20\}$).
-- **Strict Zero-Lookahead Validation:** 1,000-day burn-in with 63-day rolling refits, circular block-bootstrap tail concordance tests (1,000 draws, Holm-Bonferroni FWER control), and causal perturbation tests on lagged volatility regimes.
+```bash
+git clone <repository-url>
+cd <repository-folder>
+pip install -r requirements.txt
 
----
+# Reproduce all tables, audits, and figures (deterministic seed = 42)
+python main.py
 
-## 💡 Recommendations for Risk Managers
-1. **Keep Historical Simulation ($B_0$)** as the primary 1-day VaR/ES engine.
-2. **Avoid $\sqrt{h}$ scaling for $h \ge 5$ days**—compute multi-day reserves from directly aggregated returns to prevent 20.8%–34.6% risk understatement.
-3. **Apply a regime-aware tail buffer:** Monitor 21-day lagged realized volatility and apply the Student-$t$ copula's +12% to +20% ES cushion during high-volatility regimes.
+# Fast smoke test (~15s) or run all 46 automated tests
+python main.py --fast
+pytest tests/ -v
+```
 
----
+## Project Files & Directory Guide
 
-## 🚀 Reproducibility & Verification
-All numbers, tables, and figures are generated by a single deterministic Python pipeline with fixed random seeds:
+| Path | Description |
+| :--- | :--- |
+| [`final_report.pdf`](final_report.pdf) | Final publication-ready research paper (LaTeX PDF). |
+| [`FINAL_REPORT.md`](FINAL_REPORT.md) | Complete Markdown version of the research report. |
+| [`main.py`](main.py) | Master entry point executing the full deterministic pipeline (Stages 1–18). |
+| [`config.py`](config.py) | Global settings: 14 CSE tickers, sector map, horizons, Monte Carlo draws, and seed (`42`). |
+| [`requirements.txt`](requirements.txt) | Python dependencies required to run the project. |
+| [`data/`](data/) | `raw/` (14 CSE daily CSVs), `clean/` (aligned & split-adjusted prices/returns), and `metadata/` (SHA-256 hashes). |
+| [`src/`](src/) | Core modules: data audit (`data.py`), splits (`corporate_actions.py`), returns (`returns.py`), causal Haar wavelets (`wavelet.py`), horizons (`horizons.py`), AR-GARCH-$t$ (`marginals.py`), tail concordance (`dependence.py`), Gaussian/Student-$t$ copulas (`copula.py`), Monte Carlo risk ladder (`simulation.py`), OOS backtest (`backtest.py`), lagged regimes (`regime.py`), and plotting (`visualization.py`). |
+| [`tests/`](tests/) | 12 `pytest` test modules (46 tests) verifying split integrity, wavelet causality, copula stability, and zero lookahead. |
+| [`figures/`](figures/) | 5 high-resolution (300 DPI) result plots (`fig1`–`fig5`) featured in the paper. |
+| [`results/`](results/) | Generated `audit/` logs, `tables/` (all empirical CSV & Markdown tables), and `logs/pipeline.log`. |
+| [`scripts/`](scripts/) | Utility scripts for report compilation, PDF auditing, number verification, and release packaging. |
+| [`01_Report/`](01_Report/) & [`report/`](report/) | Report build artifacts (LaTeX `.tex`, standalone HTML, CSS, and compiled PDF versions). |
+| [`05_Documentation/`](05_Documentation/) | Packaged audit & compliance dossiers (also at root): [`FINAL_REPRODUCIBILITY_REPORT.md`](FINAL_REPRODUCIBILITY_REPORT.md), [`FINAL_HOSTILE_JUDGE_AUDIT.md`](FINAL_HOSTILE_JUDGE_AUDIT.md), [`FINAL_NUMBER_AUDIT.csv`](FINAL_NUMBER_AUDIT.csv), [`FINAL_REPORT_AUDIT.md`](FINAL_REPORT_AUDIT.md), [`FINAL_RELEASE_STATUS.md`](FINAL_RELEASE_STATUS.md), [`FINAL_SUBMISSION_CHECKLIST.md`](FINAL_SUBMISSION_CHECKLIST.md), and [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md). |
 
+## AI Assistance Disclosure
+
+Generative AI tools (including Google DeepMind Antigravity) assisted with coding, debugging, and formatting. All methodological choices, interpretations, and verified deterministic outputs remain the responsibility of the research team. See [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md).
 ```bash
 # Run the full pipeline
 python main.py
