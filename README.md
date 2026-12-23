@@ -1,0 +1,2 @@
+# Modeling-Multiscale-Cross-Asset-Framework-and-Horizon-Scaling-Failures-in-Frontier-Markets-in-CSE
+A quantitative risk modeling framework in Python analyzing multiscale cross-asset dependence and $\sqrt{h}$ Expected Shortfall scaling failures across 14 Colombo Stock Exchange equities (2017–2026). Combined causal Haar wavelets, AR(1)-GARCH(1,1)-t marginals, Student-t copulas, and expanding window out of sample backtesting.
